@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPhone 17 Pro Max</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #fafafa;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+        transition: 0.3s ease;
+      }
+
+      .colors div {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        margin-right: 10px;
+        border: 2px solid #ccc;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+
+      .colors div:hover {
+        transform: scale(1.1);
+      }
+
+      #specBox {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        background: #f0f0f0;
+        border-radius: 12px;
+      }
+
+      .product-image {
+        width: 100%;
+        max-width: 380px;
+        height: 420px; 
+        object-fit: contain; 
+        display: block;
+        margin: auto;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 18px;
+        background: black;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .back:hover {
+        background: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>iPhone 17 Pro Max</h1>
+
+      <img
+        id="productImage"
+        class="product-image"
+        src="/iphone17p/semua.png"
+        alt="iPhone 17 Pro Max"
+      />
+
+      <h3>Available Colors</h3>
+      <div class="colors">
+        <div
+          style="background: #123b6b"
+          data-image="biru.png"
+          data-color="Teal Titanium"
+        ></div>
+        <div
+          style="background: #ff941a"
+          data-image="orange.png"
+          data-color="Cosmic Orange"
+        ></div>
+        <div
+          style="background: #e3e4e5"
+          data-image="putih.png"
+          data-color="Silver Titanium"
+        ></div>
+      </div>
+
+      <div id="specBox">
+        <h2 id="specTitle"></h2>
+        <ul>
+          <li><strong>Display:</strong> 6.9-inch Super Retina XDR OLED, 120Hz ProMotion</li>
+          <li><strong>Processor:</strong> A19 Pro Chip (3nm Architecture)</li>
+          <li><strong>Memory:</strong> 12GB RAM (Optimized for Apple Intelligence)</li>
+          <li><strong>Rear Camera:</strong> Pro Triple 48MP (Main, Ultra Wide, & Periscope Telephoto)</li>
+          <li><strong>Front Camera:</strong> 24MP TrueDepth with Face ID</li>
+          <li><strong>Build:</strong> Grade 5 Titanium with Narrowest Bezels</li>
+          <li><strong>Battery:</strong> Up to 30 hours video playback</li>
+          <li><strong>Connectivity:</strong> Wi-Fi 7 and USB-C (USB 3.2 Gen 2)</li>
+        </ul>
+      </div>
+
+      <br />
+      <a class="back" href="series.html">← Kembali</a>
+    </div>
+
+    <script>
+      const productImage = document.getElementById("productImage");
+      const colors = document.querySelectorAll(".colors div");
+      const specBox = document.getElementById("specBox");
+      const specTitle = document.getElementById("specTitle");
+
+      colors.forEach((color) => {
+        color.addEventListener("click", () => {
+          const imgFile = color.getAttribute("data-image");
+          const colorName = color.getAttribute("data-color");
+
+          // Ganti gambar
+          productImage.src = "/iphone17p/" + imgFile;
+
+          // Animasi transisi
+          productImage.style.opacity = "0";
+          setTimeout(() => {
+            productImage.style.opacity = "1";
+          }, 150);
+
+          // Tampilkan spesifikasi
+          specTitle.innerText = "iPhone 17 Pro Max " + colorName;
+          specBox.style.display = "block";
+        });
+      });
+    </script>
+  </body>
+</html>

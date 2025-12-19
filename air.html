@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPhone Air</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #fafafa;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+
+      .colors div {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        margin-right: 10px;
+        border: 2px solid #ccc;
+        cursor: pointer;
+      }
+
+      #specBox {
+        display: none;
+        margin-top: 25px;
+        background: #eee;
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 15px;
+      }
+      .product-image {
+        width: 100%;
+        max-width: 380px;
+        height: 420px; 
+        object-fit: contain; 
+        display: block;
+        margin: auto;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 18px;
+        background: black;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .back:hover {
+        background: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>iPhone Air</h1>
+
+      <img
+        id="productImage"
+        class="product-image"
+        src="iphoneair/semua.png"
+        alt="iPhone Air"
+      />
+
+      <h3>Available Colors</h3>
+      <div class="colors">
+        <div
+          data-color="Sky Blue"
+          data-image="biru.png"
+          style="background: #d0e7ff"
+        ></div>
+        <div
+          data-color="Space Black"
+          data-image="hitam.png"
+          style="background: #1d1d1f"
+        ></div>
+        <div
+          data-color="Cloud White"
+          data-image="putih.png"
+          style="background: #ffffff"
+        ></div>
+      </div>
+
+      <div id="specBox">
+        <h2 id="specTitle"></h2>
+        <ul>
+          <li><strong>Display:</strong> 6.6-inch Super Retina XDR OLED (ProMotion 120Hz)</li>
+          <li><strong>Chip:</strong> A19 Pro Chip with 6-core GPU</li>
+          <li><strong>Thickness:</strong> 5.6 mm Ultra-Slim Aluminum & Titanium Design</li>
+          <li><strong>Camera:</strong> 48MP Fusion Camera (Single Lens Architecture)</li>
+          <li><strong>Front Camera:</strong> 18MP TrueDepth with Center Stage</li>
+          <li><strong>Memory:</strong> 12GB RAM (Optimized for Apple Intelligence)</li>
+          <li><strong>Battery:</strong> High-density Silicon-Carbon (Up to 24h Video Playback)</li>
+          <li><strong>Network:</strong> Apple-designed C1X 5G Modem, Wi-Fi 7</li>
+          <li><strong>Security:</strong> Face ID & New Action Button</li>
+        </ul>
+      </div>
+
+      <br />
+      <a class="back" href="series.html">← Kembali</a>
+    </div>
+
+    <script>
+      const img = document.getElementById("productImage");
+      const colors = document.querySelectorAll(".colors div");
+      const specBoxAir = document.getElementById("specBox");
+      const specTitleAir = document.getElementById("specTitle");
+
+      colors.forEach((c) => {
+        c.addEventListener("click", () => {
+          img.src = "iphoneair/" + c.getAttribute("data-image");
+
+          specTitleAir.innerText =
+            "iPhone Air " + c.getAttribute("data-color");
+          specBoxAir.style.display = "block";
+        });
+      });
+    </script>
+  </body>
+</html>

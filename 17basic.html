@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPhone 17</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #fafafa;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+        transition: 0.3s ease;
+      }
+
+      .colors div {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        margin-right: 10px;
+        border: 2px solid #ccc;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .colors div:hover {
+        transform: scale(1.12);
+      }
+
+      #specBox {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        background: #f3f3f3;
+        border-radius: 12px;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 15px;
+      }
+      .product-image {
+        width: 100%;
+        max-width: 380px;
+        height: 420px; 
+        object-fit: contain; 
+        display: block;
+        margin: auto;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 18px;
+        background: black;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .back:hover {
+        background: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>iPhone 17</h1>
+
+      <img
+        id="productImage"
+        class="product-image"
+        src="iphone17/semua.png"
+        alt="iPhone 17"
+      />
+
+      <h3>Available Colors</h3>
+      <div class="colors">
+        <div
+          style="background: #a3c8ff"
+          data-image="biru.png"
+          data-color="Mist Blue"
+        ></div>
+        <div
+          style="background: #96cd74"
+          data-image="hijau.png"
+          data-color="Sage Green"
+        ></div>
+        <div
+          style="background: #1d1d1f"
+          data-image="hitam.png"
+          data-color="Midnight"
+        ></div>
+        <div
+          style="background: hsl(291, 66%, 75%)"
+          data-image="pink.png"
+          data-color="Lavender"
+        ></div>
+        <div
+          style="background: #ffffff"
+          data-image="putih.png"
+          data-color="Starlight"
+        ></div>
+      </div>
+
+      <div id="specBox">
+        <h2 id="specTitle"></h2>
+        <ul>
+          <li><strong>Display:</strong> 6.3-inch Super Retina XDR OLED with 120Hz ProMotion</li>
+          <li><strong>Chip:</strong> A19 Chip (3nm Next-Gen Architecture)</li>
+          <li><strong>Memory:</strong> 8GB RAM (Optimized for Apple Intelligence)</li>
+          <li><strong>Camera:</strong> Advanced Dual-Camera System (48MP Main & 12MP Ultra Wide)</li>
+          <li><strong>Battery:</strong> Up to 22 hours video playback</li>
+          <li><strong>Build:</strong> Aerospace-grade Aluminum with Ceramic Shield front</li>
+          <li><strong>Connectivity:</strong> Wi-Fi 7, USB-C (USB 2), and 5G Superfast</li>
+        </ul>
+      </div>
+
+      <br />
+      <a class="back" href="series.html">← Kembali</a>
+    </div>
+
+    <script>
+      const productImage = document.getElementById("productImage");
+      const colors = document.querySelectorAll(".colors div");
+      const specBox = document.getElementById("specBox");
+      const specTitle = document.getElementById("specTitle");
+
+      colors.forEach((color) => {
+        color.addEventListener("click", () => {
+          let imgFile = color.getAttribute("data-image");
+          let colorName = color.getAttribute("data-color");
+
+          productImage.style.opacity = "0";
+          setTimeout(() => {
+            productImage.src = "iphone17/" + imgFile;
+            productImage.style.opacity = "1";
+          }, 150);
+
+          specTitle.innerText = "iPhone 17 " + colorName;
+          specBox.style.display = "block";
+        });
+      });
+    </script>
+  </body>
+</html>

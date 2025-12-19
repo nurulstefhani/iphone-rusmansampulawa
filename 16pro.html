@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 16 Pro</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #fafafa;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .product-image {
+      width: 100%;
+      max-width: 380px;
+      height: 420px;
+      object-fit: contain;
+      display: block;
+      margin: auto;
+      transition: 0.3s;
+    }
+    .colors div {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 2px solid #ccc;
+      cursor: pointer;
+    }
+    #specBox {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      background: #f0f0f0;
+      border-radius: 12px;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 18px;
+      background: black;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h1>iPhone 16 Pro</h1>
+
+  <img id="productImage" class="product-image" src="iphone16p/16p.png">
+
+  <h3>Available Colors</h3>
+  <div class="colors">
+    <div style="background:#31302c" data-image="hitam.png" data-color="Black Titanium"></div>
+    <div style="background:#f2f1ed" data-image="putih.png" data-color="White Titanium"></div>
+    <div style="background:#b8b7b2" data-image="titanium.png" data-color="Natural Titanium"></div>
+    <div style="background:#d7c1a7" data-image="dtitanium.png" data-color="Desert Titanium"></div>
+  </div>
+
+  <div id="specBox">
+    <h2 id="specTitle"></h2>
+    <ul>
+      <li><strong>Display:</strong> 6.3-inch Super Retina XDR OLED, 120Hz ProMotion</li>
+      <li><strong>Chip:</strong> A18 Pro Chip (3nm Architecture)</li>
+      <li><strong>Camera:</strong> Pro Triple System (48MP Main, 48MP Ultra Wide, 12MP 5x Telephoto)</li>
+      <li><strong>Video:</strong> 4K Dolby Vision recording at 120 fps</li>
+      <li><strong>Battery:</strong> Up to 27 hours video playback</li>
+      <li><strong>Features:</strong> Camera Control, Action Button, and Apple Intelligence</li>
+      <li><strong>Build:</strong> Grade 5 Titanium with Narrower Bezels</li>
+    </ul>
+  </div>
+
+  <a class="back" href="series.html">← Kembali</a>
+</div>
+
+<script>
+  const img = document.getElementById("productImage");
+  const colors = document.querySelectorAll(".colors div");
+  const specBox = document.getElementById("specBox");
+  const title = document.getElementById("specTitle");
+
+  colors.forEach(c => {
+    c.onclick = () => {
+      img.src = "iphone16p/" + c.dataset.image;
+      title.innerText = "iPhone 16 Pro " + c.dataset.color;
+      specBox.style.display = "block";
+    };
+  });
+</script>
+</body>
+</html>
